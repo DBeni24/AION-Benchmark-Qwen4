@@ -10,6 +10,7 @@ A pontszámok a korábban rögzített privát értékelési jegyzőkönyvekből 
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | DeepSeek V4.1 Flash | 40 | 40 | 40 | 40 | 160/160 | 100% | 32/32 | 128 |
 | Glyph Cluster | 40 | 40 | 40 | 40 | 160/160 | 100% | 32/32 | 58 |
+| ERNIE 5.5 Flash Preview | 40 | 40 | 40 | 40 | 160/160 | 100% | 32/32 | 79 |
 | Beam 1.0 | 40 | 40 | 35 | 40 | 155/160 | 96,875% | 31/32 | 60 |
 | Solar Pro 4 – eredeti patch | 40 | 40 | 35 | 40 | 155/160 | 96,875% | 31/32 | 110 (eredeti jelentés) |
 | Nemotron 3 Ultra | 35 | 35 | 40 | 40 | 150/160 | 93,75% | 30/32 | 81 |
@@ -17,7 +18,6 @@ A pontszámok a korábban rögzített privát értékelési jegyzőkönyvekből 
 | Nemotron 3.5 Lightning | 25 | 30 | 35 | 40 | 130/160 | 81,25% | 26/32 | 58 (jelentett részösszeg) |
 | Qwen4 35B-A3B | — | — | — | — | — | — | — | — |
 | Qwen3.8 Flash-Next | — | — | — | — | — | — | — | — |
-| ERNIE 5.5 Flash Preview | — | — | — | — | — | — | — | — |
 
 **Megjegyzés:** a Solar Pro 4 eredeti patchcsomagját külön ellenőriztük (155/160); a korábban hibásan visszaállított távoli változat eredménye 90/160 (56,25%), és az alábbi Solar-commitlinkek ehhez a távoli változathoz tartoznak. Az eredeti patchcsomag nem azonos a távoli leadással. A Nemotron Lightning pontszáma szintén a ténylegesen hozzáférhető távoli forrásra vonatkozik. A saját tesztszámok jelentett darabszámok, nem azonosak a független tesztekkel, és nem önálló minőségi rangsor.
 
@@ -34,7 +34,7 @@ A pontszámok a korábban rögzített privát értékelési jegyzőkönyvekből 
 | Qwen4 35B-A3B | Nincs ellenőrzött tesztleadás | — |
 | Qwen3.8 Flash-Next | Nincs ellenőrzött tesztleadás | — |
 | Nemotron 3.5 Super VL | 4 programozási blokk értékelve; egyetlen prompt, jelentett ~8 perc | Blokkolt környezet; részleges szkriptleadás, pontozás függőben |
-| ERNIE 5.5 Flash Preview | Egyetlen promptos csomag kész; nincs értékelt leadás | — |
+| ERNIE 5.5 Flash Preview | 4 programozási blokk értékelve; egyetlen prompt (OpenRouter) | Blokkolt környezet és képi bemenet; részleges szkriptleadás, pontozás függőben |
 
 ## Értékelt commitok
 
@@ -51,11 +51,11 @@ A linkek a pontozott vagy részben ellenőrzött, rögzített leadásokra mutatn
 | Qwen4 35B-A3B | — | — | — | — | — |
 | Qwen3.8 Flash-Next | — | — | — | — | — |
 | Nemotron 3.5 Super VL | [`aa04c35`](https://github.com/DBeni24/AION-Benchmark-Nemotron-Super-VL/commit/aa04c355aa8b806fe1d86779edaab88523fe9bb0) | [`a75ea6d`](https://github.com/DBeni24/AION-Benchmark-Nemotron-Super-VL/commit/a75ea6d69edfcfa9734503fe15ed4a5be1ca9630) | [`1fc0d49`](https://github.com/DBeni24/AION-Benchmark-Nemotron-Super-VL/commit/1fc0d4976961c009ac94e608e14fee6f17585a92) | [`71e58c9`](https://github.com/DBeni24/AION-Benchmark-Nemotron-Super-VL/commit/71e58c9c331a23e1e11317617f227b9218fc3edf) | [`796a968`](https://github.com/DBeni24/AION-Benchmark-Nemotron-Super-VL/commit/796a9681e1922b8ac408b47a883c0d87372ae512) |
-| ERNIE 5.5 Flash Preview | — | — | — | — | — |
+| ERNIE 5.5 Flash Preview | [`5c8306a`](https://github.com/DBeni24/AION-Benchmark-Ernie-5.5-Flash/commit/5c8306ab3c3bba4331660a98163e4e3c5c9e07a5) | [`0fc3f4a`](https://github.com/DBeni24/AION-Benchmark-Ernie-5.5-Flash/commit/0fc3f4a406f425c0e810eb6c5bb7ad25e6e1641a) | [`b5cd1db`](https://github.com/DBeni24/AION-Benchmark-Ernie-5.5-Flash/commit/b5cd1db8d69bba80a73831761245669f9c36ff47) | [`3a4c9cd`](https://github.com/DBeni24/AION-Benchmark-Ernie-5.5-Flash/commit/3a4c9cd46eff81f59220d497039a0b1c41cd17bd) | [`0782a7f`](https://github.com/DBeni24/AION-Benchmark-Ernie-5.5-Flash/commit/0782a7f22d230a87f4136972bedf46fba33440bc) |
 
 ## Módszertani korlátok
 
-- Hét modell négy programozási blokkja értékelt; három további modellre nincs értékelt leadás. Az öt blokk együttes minőségi rangsora még nem végleges.
+- Nyolc modell négy programozási blokkja értékelt; két további modellre nincs értékelt leadás. Az öt blokk együttes minőségi rangsora még nem végleges.
 - A pontos modellazonosító, futtató kliens, teljes futási idő, tényleges token- és kvótaköltség, emberi beavatkozás és az esetleges segédmodellek adatai nem minden futásnál állnak rendelkezésre. A hiányzó adatot nem tekintjük nullának.
 - A nyilvános munkarepozitóriumok miatt a teljes vakteszt nem garantált. A következő mérésnél kizárólag a kijelölt eredeti kiindulási commitot és a feladatleírást használjuk.
 - A Nemotron Super VL és ERNIE számára a RUN_ALL.md egyetlen promptos végrehajtást tesz lehetővé. Az eredeti feladatfájlok változatlanok; a közös beszélgetési kontextus és az eltérő kliens hatása miatt a teljes futás nem azonos öt független munkamenettel. A futtatási módot külön rögzítjük.
